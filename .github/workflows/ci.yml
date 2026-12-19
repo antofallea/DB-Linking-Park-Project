@@ -1,0 +1,40 @@
+name: PostgreSQL Schema & Queries CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify-sql:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci_password
+          POSTGRES_DB: blinkin_park
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-client
+
+      - name: Execute DDL, Seed, and Verification Queries
+        env:
+          PGPASSWORD: ci_password
+        run: |
+          psql -h localhost -U postgres -d blinkin_park -v ON_ERROR_STOP=1 -f sql/01_schema.sql
+          psql -h localhost -U postgres -d blinkin_park -v ON_ERROR_STOP=1 -f sql/02_seed.sql
+          psql -h localhost -U postgres -d blinkin_park -v ON_ERROR_STOP=1 -f sql/03_queries_and_checks.sql

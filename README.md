@@ -1,8 +1,14 @@
 # Blinkin' Park — Relational Database Engineering Project
 
 <p align="left">
-  <img src="https://img.shields.io/badge/PostgreSQL-DDL_%2F_DML-336791?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <a href="https://github.com/antofallea/DB-Linking-Park-Project/actions/workflows/ci.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/antofallea/DB-Linking-Park-Project/ci.yml?style=for-the-badge&label=PostgreSQL_CI&logo=githubactions" alt="PostgreSQL CI" />
+  </a>
+  <img src="https://img.shields.io/badge/PostgreSQL-16_DDL_%2F_DML-336791?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
   <img src="https://img.shields.io/badge/Tables-12_Normalized-10b981?style=for-the-badge" alt="12 Tables" />
+  <a href="https://github.com/antofallea/DB-Linking-Park-Project/releases">
+    <img src="https://img.shields.io/github/v/release/antofallea/DB-Linking-Park-Project?style=for-the-badge&color=0ea5e9" alt="Release" />
+  </a>
   <img src="https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge" alt="MIT License" />
 </p>
 
